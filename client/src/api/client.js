@@ -9,6 +9,10 @@ export const api = axios.create({
   timeout: 60000,
 });
 
+/** True only in the static GitHub Pages preview (npm run build:pages), which has no server. */
+export const IS_PREVIEW = import.meta.env.MODE === 'pages';
+if (IS_PREVIEW) api.defaults.adapter = (config) => import('./preview').then((m) => m.previewAdapter(config));
+
 /** Turn any axios error into a readable message (+ field errors if the API sent them). */
 export function errMsg(err) {
   if (err?.response?.data?.message) return err.response.data.message;

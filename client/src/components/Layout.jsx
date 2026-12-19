@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { IS_PREVIEW } from '../api/client';
 import { useSite } from '../context/AppContext';
 import { waLink, img, cx } from '../lib/utils';
 
@@ -321,6 +322,11 @@ export default function SiteLayout() {
         Skip to content
       </a>
       <Navbar />
+      {IS_PREVIEW && (
+        <p className="fixed bottom-4 left-4 z-40 rounded-full border border-line bg-slab px-4 py-2 text-[13px] text-mute">
+          Preview with sample projects. Forms are turned off.
+        </p>
+      )}
       <AnimatePresence mode="wait">
         <motion.main
           id="main"

@@ -91,6 +91,16 @@ npm run dev              # site on http://localhost:5173, dashboard at /admin
 
 Render's free disk is wiped on restart, so add the `CLOUDINARY_*` variables before uploading photos. Add the `SMTP_*` variables to send emails.
 
+### Static preview on GitHub Pages
+
+GitHub Pages cannot run the API, so this shows the public pages from a data snapshot. Forms and the dashboard are turned off. With the API running:
+
+```bash
+cd client && API_URL=http://localhost:5000 npm run build:pages
+```
+
+Publish the contents of `client/dist-pages` to the `gh-pages` branch. Rebuild and publish again after changing content.
+
 ### Your own server
 
 On a single server:
