@@ -1,0 +1,24 @@
+# Render Blueprint: one web service that builds the React site and serves it from the Express API.
+services:
+  - type: web
+    name: viccraft-studio
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci && npm run seed:once
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      # Asked for when the Blueprint is created
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #080808;
+    color: #fff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1875rem); /* 16 → 19px */
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  }
+  ::selection {
+    background: #006994;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #087faf;
+    outline-offset: 3px;
+  }
+  img {
+    color: transparent;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-14;
+  }
+  .section {
+    @apply py-24 md:py-32 lg:py-36;
+  }
+
+  /* Type roles */
+  .t-hero {
+    @apply font-display text-hero font-extrabold;
+  }
+  .t-h2 {
+    @apply font-display text-h2 font-bold;
+  }
+  .t-h3 {
+    @apply font-display text-h3 font-semibold;
+  }
+  .t-sub {
+    @apply font-display text-sub font-semibold;
+  }
+  .t-lead {
+    @apply text-body text-mute;
+  }
+  .t-label {
+    @apply text-[13px] font-medium text-mute sm:text-sm;
+  }
+
+  /* Buttons — blue is reserved for primary actions */
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full px-7 text-[15px] font-semibold transition-all duration-300 ease-lux disabled:cursor-not-allowed disabled:opacity-50 sm:text-base;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-light;
+  }
+  .btn-light {
+    @apply btn bg-white text-ink hover:bg-white/85;
+  }
+  .btn-ghost {
+    @apply btn border border-white/25 text-white hover:border-brand-light hover:text-white;
+  }
+  .btn-sm {
+    @apply min-h-[42px] px-5 text-[14px] sm:text-[15px];
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-brand-light;
+  }
+
+  /* Forms */
+  .field-label {
+    @apply mb-2 block text-[15px] font-medium text-white/85;
+  }
+  .field {
+    @apply h-[52px] w-full rounded-xl border border-line bg-slab px-4 text-[16px] text-white transition-colors placeholder:text-[#6f6f6f] focus:border-brand-light focus:outline-none;
+  }
+  textarea.field {
+    @apply h-auto py-3.5 leading-relaxed;
+  }
+  select.field {
+    @apply appearance-none;
+  }
+  .field-error {
+    @apply mt-1.5 text-[14px] text-[#f0a8a8];
+  }
+
+  /* Admin */
+  .panel {
+    @apply rounded-2xl border border-line bg-slab;
+  }
+  .table-head {
+    @apply border-b border-line px-4 py-3 text-left text-[13px] font-medium text-mute;
+  }
+  .table-cell {
+    @apply border-b border-line px-4 py-3.5 align-top text-[15px];
+  }
+}
+
+/* Image reveal */
+.reveal-img {
+  transform: scale(1.06);
+  opacity: 0;
+  transition:
+    transform 1.4s cubic-bezier(0.22, 0.7, 0.12, 1),
+    opacity 0.9s ease;
+}
+.reveal-img.is-in {
+  transform: scale(1);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-img {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Range input used by the video player and before/after slider */
+input[type='range'].vc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 18px;
+}
+input[type='range'].vc-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, #087faf var(--p, 0%), rgba(255, 255, 255, 0.25) var(--p, 0%));
+  border-radius: 9px;
+}
+input[type='range'].vc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+}
+input[type='range'].vc-range::-moz-range-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+}
+input[type='range'].vc-range::-moz-range-progress {
+  height: 3px;
+  background: #087faf;
+}
+input[type='range'].vc-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
